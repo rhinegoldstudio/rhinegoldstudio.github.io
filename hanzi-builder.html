@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hanzi Builder: Learn Chinese · Grade 1–2 characters &amp; pinyin · Rhinegold Studio</title>
-<meta name="description" content="Hanzi Builder (小小识字王) helps children learn the Chinese characters of Grade 1 and Grade 2 in textbook order: stroke-by-stroke writing, listening, dictation and a robot to build. For iPad.">
+<title>Hanzi Builder: Chinese characters of Grades 1–2 · for iPhone and iPad · Rhinegold Studio</title>
+<meta name="description" content="Hanzi Builder (小小识字王) helps children learn the Chinese characters of Grades 1 and 2 in textbook order: stroke-by-stroke writing, listening, dictation, printable sheets and a robot to build. For iPhone and iPad.">
 <link rel="icon" href="hanzi-builder/icon.png">
 <style>
   body { font: 17px/1.6 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; color: #24213a; background: #F6F3EC; margin: 0; }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
   .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #777; }
-  .brand { letter-spacing: .08em; text-transform: uppercase; }
+  .brand { letter-spacing: .08em; text-transform: uppercase; color: #777; text-decoration: none; }
   .switch a { color: #5446B8; text-decoration: none; padding: 2px 8px; border-radius: 12px; }
   .switch a.on { background: #5446B8; color: #fff; }
   .hero { display: flex; gap: 20px; align-items: center; margin: 28px 0 8px; }
@@ -21,12 +21,13 @@
   ul { padding-left: 22px; }
   li { margin: 4px 0; }
   a { color: #5446B8; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 1px 8px rgba(36,33,58,.15); display: block; }
-  figcaption { font-size: 14px; color: #666; margin-top: 6px; }
+  .phones { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; margin: 20px 0 8px; }
+  .phones img { flex: none; width: 230px; height: auto; border-radius: 14px; scroll-snap-align: start; box-shadow: 0 1px 8px rgba(36,33,58,.15); }
+  .hint { font-size: 14px; color: #777; margin: 0; }
+  .pads { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
+  .pads img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 1px 8px rgba(36,33,58,.15); display: block; }
   .box { background: #fff; border-radius: 14px; padding: 4px 20px 16px; box-shadow: 0 1px 6px rgba(36,33,58,.08); margin-top: 28px; }
-  .soon { display: inline-block; text-decoration: none; background: #24213a; color: #fff; border-radius: 10px; padding: 10px 18px; font-size: 16px; margin: 8px 0; }
+  .store { display: inline-block; text-decoration: none; background: #24213a; color: #fff; border-radius: 10px; padding: 10px 18px; font-size: 16px; margin: 8px 0; }
   footer { color: #777; font-size: 14px; margin-top: 48px; border-top: 1px solid #ddd; padding-top: 16px; }
   [data-l="zh"] { display: none; }
   html[data-lang="zh"] [data-l="zh"] { display: block; }
@@ -36,7 +37,7 @@
 <body>
 <main>
   <div class="top">
-    <span class="brand">Rhinegold Studio</span>
+    <a class="brand" href="./">Rhinegold Studio</a>
     <span class="switch"><a href="#" data-set="en" class="on">English</a><a href="#" data-set="zh">中文</a></span>
   </div>
 
@@ -45,53 +46,68 @@
       <img src="hanzi-builder/icon.png" alt="Hanzi Builder app icon">
       <div>
         <h1>Hanzi Builder</h1>
-        <p class="tag">Learn Chinese: the characters of Grade 1 and Grade 2, lesson by lesson. For iPad.</p>
+        <p class="tag">The Chinese characters of Grades 1 and 2, lesson by lesson. For iPhone and iPad.</p>
       </div>
     </div>
-    <p>Hanzi Builder helps young children, and anyone else, learn the Chinese characters of Grade 1 and Grade 2, in the order they come in the Chinese textbooks used in mainland China.</p>
-    <p><a class="soon" href="https://apps.apple.com/app/id6839655136">Download on the App Store</a></p>
+    <p>Hanzi Builder helps children learn the Chinese characters of Grades 1 and 2, in the order they come in the Chinese textbooks used in mainland primary schools.</p>
+    <p><a class="store" href="https://apps.apple.com/app/id6839655136">Download on the App Store</a></p>
 
-    <div class="shots">
-    <figure><img src="hanzi-builder/en-1-home.jpg" alt="Home: today's lesson and your robot" loading="lazy"><figcaption>Home: today's lesson and your robot</figcaption></figure>
-    <figure><img src="hanzi-builder/en-2-meetWord.jpg" alt="Meet a new character: sound, word and meaning" loading="lazy"><figcaption>Meet a new character: sound, word and meaning</figcaption></figure>
-    <figure><img src="hanzi-builder/en-3-write.jpg" alt="Write it stroke by stroke" loading="lazy"><figcaption>Write it stroke by stroke</figcaption></figure>
-    <figure><img src="hanzi-builder/en-4-listen.jpg" alt="Listen and pick the right character" loading="lazy"><figcaption>Listen and pick the right character</figcaption></figure>
-    <figure><img src="hanzi-builder/en-5-robots.jpg" alt="Build your own robot with the stars you earn" loading="lazy"><figcaption>Build your own robot with the stars you earn</figcaption></figure>
-    <figure><img src="hanzi-builder/en-6-playDone.jpg" alt="A lesson done: stars and a happy robot" loading="lazy"><figcaption>A lesson done: stars and a happy robot</figcaption></figure>
+    <div class="phones">
+      <img src="hanzi-builder/iphone-en-1-home.jpg" alt="Home: the lesson path, today's character and the tricky characters" loading="lazy">
+      <img src="hanzi-builder/iphone-en-2-meetWord.jpg" alt="Meet a new character: sound, word and meaning" loading="lazy">
+      <img src="hanzi-builder/iphone-en-3-write.jpg" alt="Write it stroke by stroke" loading="lazy">
+      <img src="hanzi-builder/iphone-en-4-listen.jpg" alt="Listen and find the character" loading="lazy">
+      <img src="hanzi-builder/iphone-en-5-paper.jpg" alt="Printable writing and dictation sheets" loading="lazy">
+      <img src="hanzi-builder/iphone-en-7-review.jpg" alt="Tricky characters come back until they stick" loading="lazy">
+      <img src="hanzi-builder/iphone-en-8-robots.jpg" alt="Earn stars and build your own robots" loading="lazy">
+      <img src="hanzi-builder/iphone-en-9-parents.jpg" alt="See what your child can do" loading="lazy">
     </div>
+    <p class="hint">Swipe for more →</p>
 
     <h2>Each lesson takes a few minutes</h2>
     <ul>
-      <li>Meet the new characters: sound, a word they appear in, and the meaning</li>
+      <li>Meet the new characters: sound, a common word they appear in, and the meaning</li>
       <li>Write them stroke by stroke: watch, trace, then write alone, with a hint when a stroke goes wrong</li>
       <li>Listen and read: hear a character and pick it, or see it and pick its pinyin</li>
+      <li>School-style questions: write a word from its pinyin, make a word (组词), pick the right character (选字填空)</li>
       <li>Dictation (听写), the way it is done at school</li>
     </ul>
+    <p>Level tests at the end of each level, with a teacher's stamp: 优, 良 or 通过.</p>
 
-    <h2>Built-in repetition</h2>
-    <p>Every session starts with characters the child has met before, weakest first. Mistakes come back sooner, well-known characters less often. "My tricky characters" practises just the recent mistakes.</p>
+    <h2>Built-in review</h2>
+    <p>Every session starts with characters the child has met before, the least secure first. Mistakes come back sooner; characters the child knows well come back after longer gaps. "Tricky characters" on the home screen practises just the recent mistakes.</p>
 
     <h2>Stars and robots</h2>
-    <p>Every right answer earns a star. Every 10 stars give a new robot part to choose. The robot comes along into the lessons and talks in Chinese.</p>
+    <p>Every right answer earns a star. Every 10 stars give a new robot part, chosen by your child. The robot joins the lessons and speaks Chinese.</p>
 
-    <h2>For grown-ups</h2>
+    <h2>For parents</h2>
     <ul>
-      <li>Progress report: practice time, what the child can write, read and recognise, and what keeps going wrong</li>
-      <li>Printable practice sheets (PDF): writing in practice grids (田字格), a dictation page and a page with the words to read aloud</li>
+      <li>Progress report: practice time, what the child can write, read and recognise, test results, and what keeps going wrong</li>
+      <li>Printable sheets (PDF) with your child's name: writing in practice grids (田字格), a dictation page and the words for you to read aloud</li>
+      <li>Practice test (模拟卷): a test paper like the ones at school, only with what your child has already learned, with an answer page</li>
+      <li>Share your child's progress as a picture card</li>
       <li>Set the pace: new lessons per day, session length, a lesson lock</li>
-      <li>Up to 4 children on one iPad</li>
+      <li>Up to 4 children on one device, each with their own progress</li>
       <li>English or Chinese interface</li>
     </ul>
 
+    <h2>On iPhone and iPad</h2>
+    <p>One app for both. With iCloud sync, progress, stars and robots stay the same on your iPhone and iPad (same Apple ID, iCloud Drive on). No account needed.</p>
+    <div class="pads">
+      <img src="hanzi-builder/ipad-en-1-home.jpg" alt="Hanzi Builder on iPad: home screen" loading="lazy">
+      <img src="hanzi-builder/ipad-en-3-write.jpg" alt="Hanzi Builder on iPad: writing a character" loading="lazy">
+    </div>
+
     <div class="box">
-      <h2>Free to start, one purchase per grade</h2>
+      <h2>Free to start, one-time purchases</h2>
       <p>The first term of Grade 1 (Levels 1–8) is free.</p>
       <ul>
         <li><b>Grade 1 complete</b> opens the second term of Grade 1 (Levels 9–16).</li>
-        <li><b>Grade 2 complete</b> opens both terms of Grade 2 (16 levels).</li>
+        <li><b>Grade 2 complete</b> opens both terms of Grade 2 (Levels 1–16).</li>
+        <li><b>All grades</b> opens every grade, including grades added later.</li>
       </ul>
-      <p>Each purchase includes the printable practice sheets. Bought once, no subscription, Family Sharing on.</p>
-      <p>No ads. No accounts. No tracking. Works offline. Progress stays on the iPad and, if iCloud is on, in your family's own iCloud.</p>
+      <p>Every purchase includes the printable sheets and the practice test. One-time purchases, no subscription, with Family Sharing.</p>
+      <p>No ads. No accounts. No tracking. Works offline. Progress is saved on the device and synced between your devices through your own iCloud, never on our servers.</p>
     </div>
 
     <p style="margin-top:28px">Questions or feedback? <a href="mailto:contact@rhinegoldstudio.com">contact@rhinegoldstudio.com</a> · <a href="hanzi-builder-privacy.html">Privacy policy</a></p>
@@ -103,53 +119,68 @@
       <img src="hanzi-builder/icon.png" alt="小小识字王 图标">
       <div>
         <h1>小小识字王</h1>
-        <p class="tag">一课一课学一、二年级的汉字，适用于 iPad。</p>
+        <p class="tag">一课一课学一、二年级的汉字。适用于 iPhone 和 iPad。</p>
       </div>
     </div>
-    <p>小小识字王帮助孩子（也包括大朋友）按照中国大陆一、二年级语文课本的顺序，一课一课学会一、二年级要认、要写的汉字。</p>
-    <p><a class="soon" href="https://apps.apple.com/cn/app/id6839655136">在 App Store 下载</a></p>
+    <p>小小识字王帮助孩子按照中国大陆小学一、二年级语文课本的顺序，一课一课学会要认、要写的汉字。</p>
+    <p><a class="store" href="https://apps.apple.com/cn/app/id6839655136">在 App Store 下载</a></p>
 
-    <div class="shots">
-    <figure><img src="hanzi-builder/zh-1-home.jpg" alt="首页：今天的课和你的机器人" loading="lazy"><figcaption>首页：今天的课和你的机器人</figcaption></figure>
-    <figure><img src="hanzi-builder/zh-2-meetWord.jpg" alt="认识新字：读音、词语和意思" loading="lazy"><figcaption>认识新字：读音、词语和意思</figcaption></figure>
-    <figure><img src="hanzi-builder/zh-3-write.jpg" alt="按笔顺一笔一笔写" loading="lazy"><figcaption>按笔顺一笔一笔写</figcaption></figure>
-    <figure><img src="hanzi-builder/zh-4-listen.jpg" alt="听读音，找出正确的字" loading="lazy"><figcaption>听读音，找出正确的字</figcaption></figure>
-    <figure><img src="hanzi-builder/zh-5-robots.jpg" alt="用星星造自己的机器人" loading="lazy"><figcaption>用星星造自己的机器人</figcaption></figure>
-    <figure><img src="hanzi-builder/zh-6-playDone.jpg" alt="学完一课：星星和开心的机器人" loading="lazy"><figcaption>学完一课：星星和开心的机器人</figcaption></figure>
+    <div class="phones">
+      <img src="hanzi-builder/iphone-zh-1-home.jpg" alt="首页：课程路线、今天的字和错字本" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-2-meetWord.jpg" alt="认识新字：读音、词语、意思" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-3-write.jpg" alt="按笔顺一笔一笔写" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-4-listen.jpg" alt="听一听、读一读、认一认" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-5-paper.jpg" alt="一键打印写字练习和听写纸" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-7-review.jpg" alt="错字自动再练，直到记住" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-8-robots.jpg" alt="答对得星星，一起造机器人" loading="lazy">
+      <img src="hanzi-builder/iphone-zh-9-parents.jpg" alt="孩子学会了什么，一目了然" loading="lazy">
     </div>
+    <p class="hint">向左滑动查看更多 →</p>
 
-    <h2>每一课只要几分钟</h2>
+    <h2>每课只要几分钟</h2>
     <ul>
-      <li>认识新字：读音、一个常用词语和意思</li>
-      <li>按笔顺写字：先看、再描、最后自己写，写错有提示</li>
-      <li>听一听、读一读：听读音找字，看字选拼音</li>
+      <li>认识生字：读音、一个常用词语和字义</li>
+      <li>按笔顺写字：先看笔顺，再描红，最后自己写；写错时有提示</li>
+      <li>听音认字、看字读拼音：听读音选汉字，看汉字选拼音</li>
+      <li>和学校考试一样的题型：看拼音写词语、组词、选字填空</li>
       <li>听写，和学校里一样</li>
     </ul>
+    <p>每一关最后有闯关测试，像老师一样盖章：优、良、通过。</p>
 
     <h2>自动复习</h2>
-    <p>每次练习先复习学过的字，最弱的先复习。写错的字会更早再出现，掌握好的字间隔更长。“错字本”专门练最近写错、读错的字。</p>
+    <p>每次练习先复习学过的字，掌握得不够好的字优先。写错的字会更早再出现，已经掌握的字间隔更长时间再复习。首页的“错字本”专门练最近写错、读错的字。</p>
 
     <h2>星星和机器人</h2>
-    <p>每答对一次得一颗星星，每10颗星星换一个机器人零件。机器人陪孩子一起学，还会用中文说话。</p>
+    <p>每答对一题得一颗星星，集齐10颗星星就能选一个新的机器人零件。机器人陪孩子一起学，还会说中文。</p>
 
     <h2>给家长</h2>
     <ul>
-      <li>学习报告：练习时间，会写、会读、会认的字，以及常错的字</li>
-      <li>可打印的练习纸（PDF）：田字格写字、听写页、家长读词语的一页</li>
-      <li>控制进度：每天学几课新课、每次练多少、锁住后面的课</li>
-      <li>一台 iPad 最多 4 个孩子</li>
+      <li>学习报告：练习时间，会写、会读、会认的字，测试成绩，以及容易错的字</li>
+      <li>可打印的练习纸（PDF），印有孩子的名字：田字格写字、听写页，以及家长朗读用的词语单</li>
+      <li>模拟卷：和学校的试卷一样，只考孩子学过的内容，附参考答案</li>
+      <li>把孩子的识字进度做成图片分享</li>
+      <li>控制进度：每天学几课新课、每次练习的长短、锁住后面的课</li>
+      <li>一台设备最多 4 个孩子，各自记录进度</li>
       <li>中文或英文界面</li>
     </ul>
 
+    <h2>iPhone 和 iPad 都能用</h2>
+    <p>一个 App 两种设备都能用。开启 iCloud 同步后，同一个 Apple ID 的 iPhone 和 iPad 上，学习进度、星星和机器人保持一致（需打开 iCloud 云盘），不用注册账号。</p>
+    <div class="pads">
+      <img src="hanzi-builder/ipad-zh-1-home.jpg" alt="iPad 上的小小识字王：首页" loading="lazy">
+      <img src="hanzi-builder/ipad-zh-3-write.jpg" alt="iPad 上的小小识字王：写字" loading="lazy">
+    </div>
+
     <div class="box">
-      <h2>免费开始，每个年级一次购买</h2>
+      <h2>免费开始，一次购买</h2>
       <p>一年级上册（第1–8关）免费。</p>
       <ul>
         <li><b>一年级全册</b>：打开一年级下册（第9–16关）。</li>
-        <li><b>二年级全册</b>：打开二年级上、下两册（16关）。</li>
+        <li><b>二年级全册</b>：打开二年级上、下两册（第1–16关）。</li>
+        <li><b>全部年级</b>：打开所有年级，包括以后新增的年级。</li>
       </ul>
-      <p>每项购买都包含可打印的练习纸。一次购买，不是订阅，支持家人共享。</p>
-      <p>没有广告，不用注册，不跟踪。离线使用，学习进度保存在 iPad 上；开启 iCloud 时，也保存在家庭自己的 iCloud 里。</p>
+      <p>所有购买都包括可打印的练习纸和模拟卷。一次购买，不是订阅，支持家人共享。</p>
+      <p>无广告，无需注册账号，不追踪，可离线使用。学习进度保存在设备上，并通过你自己的 iCloud 在设备之间同步，不会上传到我们的服务器。</p>
     </div>
 
     <p style="margin-top:28px">问题或建议？<a href="mailto:contact@rhinegoldstudio.com">contact@rhinegoldstudio.com</a> · <a href="hanzi-builder-privacy.html#zh">隐私政策</a></p>
