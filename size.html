@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Screen size check</title>
+<meta name="claude:search" content="A one-screen diagnostic page that shows the browser's window size, screen size, pixel ratio and which CSS width and height rules match, updating on rotation. Used to check how an iPad reports its size with Display Zoom.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#15131f);--ink:light-dark(#1b1830,#ece9f7);--soft:light-dark(#6b6880,#a7a3bd);--card:light-dark(#fff,#221f30);--on:#1f9e6e;--off:#c24b4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;padding:24px 20px 40px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px}
+p{margin:0 0 18px;color:var(--soft);max-width:60ch}
+.big{font-size:44px;font-weight:700;margin:6px 0 18px}
+table{border-collapse:collapse;width:100%;max-width:560px;background:var(--card);border-radius:14px;overflow:hidden}
+td{padding:10px 14px;border-bottom:1px solid light-dark(#eee,#333)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.on{color:var(--on)}.off{color:var(--off)}
+</style>
+</head>
+<body>
+<h1>Screen size check</h1>
+<p>Open this on the iPad, once upright and once on its side, and send a screenshot of each.</p>
+<div class="big" id="big"></div>
+<table><tbody id="rows"></tbody></table>
+<script>
+{
+const rows = document.getElementById('rows'), big = document.getElementById('big');
+const mq = q => matchMedia(q).matches;
+function draw() {
+  const vv = window.visualViewport;
+  big.textContent = `${innerWidth} × ${innerHeight}`;
+  const data = [
+    ['Window (innerWidth × innerHeight)', `${innerWidth} × ${innerHeight}`],
+    ['Page (documentElement.clientWidth × clientHeight)', `${document.documentElement.clientWidth} × ${document.documentElement.clientHeight}`],
+    ['Visual viewport', vv ? `${Math.round(vv.width)} × ${Math.round(vv.height)} · scale ${vv.scale.toFixed(2)}` : '–'],
+    ['Screen (screen.width × height)', `${screen.width} × ${screen.height}`],
+    ['Pixel ratio', String(devicePixelRatio)],
+    ['Orientation', mq('(orientation: landscape)') ? 'landscape' : 'portrait'],
+    ['(min-width: 900px)', mq('(min-width: 900px)')],
+    ['(max-width: 860px)', mq('(max-width: 860px)')],
+    ['(max-height: 800px)', mq('(max-height: 800px)')],
+    ['(min-height: 801px)', mq('(min-height: 801px)')],
+    ['100vw × 100vh in px', (() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;width:100vw;height:100vh;visibility:hidden'; document.body.appendChild(d); const r = `${d.offsetWidth} × ${d.offsetHeight}`; d.remove(); return r; })()],
+  ];
+  rows.replaceChildren(...data.map(([k, v]) => {
+    const tr = document.createElement('tr');
+    const a = document.createElement('td'); a.textContent = k;
+    const b = document.createElement('td');
+    if (typeof v === 'boolean') { b.textContent = v ? 'yes' : 'no'; b.className = v ? 'on' : 'off'; } else b.textContent = v;
+    tr.append(a, b); return tr;
+  }));
+}
+draw();
+addEventListener('resize', draw);
+addEventListener('orientationchange', () => setTimeout(draw, 300));
+}
+</script>
+</body>
+</html>
